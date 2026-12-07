@@ -1,0 +1,38 @@
+.flip { --f: 9999px; --t: 0px; --a: 135deg; position: fixed; inset: 0; z-index: 99; overflow: hidden; }
+.sheet, .shade, .back { position: absolute; inset: 0; }
+
+/* The page: same grid as the loading screen, so the hand-over is seamless. */
+.sheet {
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(rgba(127, 227, 194, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(127, 227, 194, 0.055) 1px, transparent 1px);
+  background-size: 40px 40px;
+  background-position: center;
+}
+
+/* Shadow the lifted page casts on the Hero it uncovers. */
+.shade {
+  clip-path: polygon(0 0, 0 0, 0 0);
+  background: linear-gradient(var(--a),
+    transparent calc(var(--f) - 1px),
+    rgba(0, 0, 0, .6) var(--f),
+    rgba(0, 0, 0, .2) calc(var(--f) + 40px),
+    transparent calc(var(--f) + 140px));
+}
+
+/* The folded-over part of the page (its back), shaded like a curl and casting a shadow on the page below. */
+.flap { position: absolute; inset: 0; filter: drop-shadow(-6px -6px 14px rgba(0, 0, 0, .6)); }
+.back {
+  clip-path: polygon(0 0, 0 0, 0 0);
+  background: linear-gradient(var(--a),
+    #111b23 calc(var(--f) - var(--t)),
+    #1a2834 calc(var(--f) - 110px),
+    #2b4050 calc(var(--f) - 18px),
+    #587489 var(--f));
+}
+
+.robot { position: absolute; left: 0; top: 0; width: clamp(64px, 8vw, 96px); transform-origin: 83% 75.5%; will-change: transform; }
+.pop { transform-origin: 83% 75.5%; opacity: 0; }
+.robot[data-show] .pop { animation: pop .45s var(--ease) both; }
+@keyframes pop { from { opacity: 0; transform: scale(.4); } to { opacity: 1; transform: none; } }

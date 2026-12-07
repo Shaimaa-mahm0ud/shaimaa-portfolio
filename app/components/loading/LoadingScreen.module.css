@@ -1,0 +1,64 @@
+.screen {
+  position: fixed; inset: 0; z-index: 100;
+  display: flex; overflow-y: auto; padding: 24px;
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(rgba(127, 227, 194, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(127, 227, 194, 0.055) 1px, transparent 1px);
+  background-size: 40px 40px;
+  background-position: center;
+  animation: failsafe 0s linear 9s forwards;
+  transition: opacity .55s var(--ease), transform .55s var(--ease), visibility .55s;
+}
+.screen[data-leaving="true"] { opacity: 0; transform: translateY(-24px); visibility: hidden; pointer-events: none; }
+
+.stage { margin: auto; width: min(360px, 100%); display: grid; justify-items: center; gap: 28px; }
+
+.dock { position: relative; width: 220px; height: 236px; display: grid; place-items: center; }
+.robotWrap { width: 170px; position: relative; animation: enter .7s var(--ease) both; }
+.robotWrap { --blink-delay: -3.2s;  --greet-duration: 10s; --greet-delay: .8s; --greet-count: 1; --jump: 18px; }
+.dock[data-ready="true"] .robotWrap { animation: nod .55s var(--ease); }
+.ring {
+  position: absolute; width: 218px; height: 218px; border-radius: 50%;
+  border: 1px dashed rgba(140, 203, 255, 0.25);
+  animation: spin 18s linear infinite;
+}
+.ring::after { content: ""; position: absolute; top: -3px; left: 50%; width: 6px; height: 6px; border-radius: 50%; background: var(--blue); }
+.platform {
+  position: absolute; bottom: 0; width: 150px; height: 1px;
+  background: var(--sage); transform-origin: center;
+  animation: draw .8s var(--ease) both;
+}
+
+.console { width: 100%; font-family: var(--font-mono); font-size: 0.8125rem; }
+.log { height: 128px; display: flex; flex-direction: column; justify-content: flex-end; margin-bottom: 14px; }
+.log li { display: flex; gap: 12px; color: var(--muted); line-height: 1.9; animation: line .25s var(--ease); }
+.log li span { width: 2ch; color: var(--sage); }
+.log li[data-current="true"] { color: var(--text); }
+.track { height: 3px; background: var(--surface-2); overflow: hidden; }
+.track span { display: block; height: 100%; background: var(--sage); transform-origin: left; transition: transform .45s var(--ease); }
+.meta { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; color: var(--muted); }
+.meta button { background: none; border: 0; font-size: inherit; color: var(--muted); min-height: 44px; padding-left: 16px; text-decoration: underline; text-underline-offset: 3px; }
+.meta button:hover { color: var(--text); }
+.srOnly { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media (max-height: 560px) {
+  .dock { height: 150px; width: 140px; }
+  .robotWrap { width: 112px; }
+  .ring { width: 138px; height: 138px; }
+  .log { height: 52px; overflow: hidden; }
+  .stage { gap: 14px; }
+}
+
+@keyframes enter { from { opacity: 0; transform: translateY(36px) scale(.92); } }
+@keyframes nod { 35% { transform: translateY(-12px); } 65% { transform: translateY(3px); } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes draw { from { transform: scaleX(0); } }
+@keyframes line { from { opacity: 0; transform: translateY(5px); } }
+@keyframes failsafe { to { visibility: hidden; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .ring, .robotWrap, .platform, .log li { animation: none !important; }
+  .screen { animation: failsafe 0s linear 9s forwards !important; }
+  .screen[data-leaving="true"] { transform: none; }
+}

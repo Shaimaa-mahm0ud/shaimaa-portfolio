@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 200" fill="none">
+  <ellipse class="rb-shadow" cx="80" cy="192" rx="42" ry="5" fill="#000" opacity=".35"/>
+  <g class="rb-legs">
+    <rect x="59" y="159" width="16" height="24" rx="7" fill="#c3d0d8"/>
+    <rect x="85" y="159" width="16" height="24" rx="7" fill="#c3d0d8"/>
+    <path class="rb-foot-l" d="M51 190c0-8 5-12 13-12h5c6 0 9 4 9 9v3a2 2 0 0 1-2 2H53a2 2 0 0 1-2-2Z" fill="#eef4f6"/>
+    <path class="rb-foot-r" d="M109 190c0-8-5-12-13-12h-5c-6 0-9 4-9 9v3a2 2 0 0 0 2 2h23a2 2 0 0 0 2-2Z" fill="#eef4f6"/>
+    <path d="M53 189h23M84 189h23" stroke="#7fe3c2" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+  <g class="rb-upper">
+    <g class="rb-arm-l">
+      <path d="M48 118c-12 2-20 14-21 30" stroke="#dbe5ea" stroke-width="13" stroke-linecap="round"/>
+      <circle cx="27" cy="151" r="9" fill="#7fe3c2"/>
+    </g>
+    <g class="rb-arm-r">
+      <path d="M112 118c12 2 20 14 21 30" stroke="#dbe5ea" stroke-width="13" stroke-linecap="round"/>
+      <circle cx="133" cy="151" r="9" fill="#7fe3c2"/>
+    </g>
+    <rect x="68" y="98" width="24" height="14" rx="6" fill="#8fa3b0"/>
+    <path d="M80 106c24 0 35 9 35 27 0 22-13 35-35 35s-35-13-35-35c0-18 11-27 35-27Z" fill="#eef4f6"/>
+    <path d="M113 124c2 3 2 6 2 9 0 22-13 35-35 35-12 0-22-4-28-11 6 3 13 4 20 4 24 0 41-14 41-37Z" fill="#cbd8df"/>
+    <rect x="62" y="125" width="36" height="20" rx="10" fill="#101922"/>
+    <circle class="rb-led" cx="70" cy="135" r="3" fill="#7fe3c2"/>
+    <circle class="rb-led" cx="80" cy="135" r="3" fill="#7fe3c2"/>
+    <circle class="rb-led" cx="90" cy="135" r="3" fill="#7fe3c2"/>
+    <path d="M68 155q12 6 24 0" stroke="#7fe3c2" stroke-width="2.5" stroke-linecap="round"/>
+    <g class="rb-head">
+      <path d="M80 28V15" stroke="#8fa3b0" stroke-width="4" stroke-linecap="round"/>
+      <circle class="rb-beacon" cx="80" cy="12" r="7" fill="#7fe3c2"/>
+      <rect x="19" y="50" width="17" height="30" rx="8" fill="#7fe3c2"/>
+      <rect x="124" y="50" width="17" height="30" rx="8" fill="#7fe3c2"/>
+      <rect x="27" y="25" width="106" height="80" rx="38" fill="#f6fafb"/>
+      <path d="M133 63c0 24-17 42-42 42H69c-16 0-29-8-36-20 9 8 21 12 36 12h24c22 0 37-13 40-34Z" fill="#d3dfe5"/>
+      <rect x="39" y="40" width="82" height="50" rx="24" fill="#0b1117"/>
+      <path d="M52 50c5-5 11-6 20-6" stroke="#2b3d4b" stroke-width="3" stroke-linecap="round"/>
+      <g class="rb-gaze">
+        <g class="rb-eyes" fill="#7fe3c2">
+          <rect x="56" y="54" width="13" height="19" rx="6.5"/>
+          <rect x="91" y="54" width="13" height="19" rx="6.5"/>
+        </g>
+        <g class="rb-happy" stroke="#7fe3c2" stroke-width="5" stroke-linecap="round" opacity="0">
+          <path d="M54 68q8.500-12 17 0"/>
+          <path d="M89 68q8.500-12 17 0"/>
+        </g>
+      </g>
+      <path class="rb-mouth" d="M73 78q7 5 14 0" stroke="#7fe3c2" stroke-width="2.5" stroke-linecap="round"/>
+    </g>
+  </g>
+</svg>

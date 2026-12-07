@@ -1,0 +1,2 @@
+.reveal { transition: opacity .6s var(--ease), transform .6s var(--ease); }
+.hidden { opacity: 0; transform: translateY(18px); transition: none; }

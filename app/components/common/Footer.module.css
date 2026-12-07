@@ -1,0 +1,9 @@
+.footer { position: relative; color: var(--muted); font-size: 0.875rem; }
+.footer::before { content: ""; position: absolute; inset: 0 0 auto; height: 1px; background: linear-gradient(90deg, transparent, var(--sage) 35%, var(--blue) 65%, transparent); }
+.inner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 24px; padding-block: 24px; }
+.right { display: flex; align-items: center; gap: 10px; }
+.top { min-height: 44px; display: inline-flex; align-items: center; margin-right: 8px; }
+.top:hover { color: var(--sage); }
+.icon { width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 10px; transition: color .2s, border-color .2s, transform .2s var(--ease); }
+.icon:hover { color: var(--sage); border-color: var(--sage); transform: translateY(-2px); }
+@media (max-width: 600px) { .inner { flex-direction: column; text-align: center; } }

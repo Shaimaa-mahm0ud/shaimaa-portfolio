@@ -1,0 +1,56 @@
+.robot { width: 100%; }
+.robot svg { display: block; width: 100%; height: auto; overflow: visible; }
+
+.robot :global(.rb-upper) { animation: bob 5s ease-in-out infinite; }
+.robot :global(.rb-head) { transform-origin: 80px 104px; animation: look 11s ease-in-out infinite; }
+.robot :global(.rb-eyes) { transform-origin: 80px 64px; animation: blink 4.6s var(--blink-delay, 0s) infinite; transition: opacity .2s; }
+.robot :global(.rb-happy) { transition: opacity .2s; }
+.robot :global(.rb-gaze) { transition: transform .35s var(--ease); }
+.robot :global(.rb-led), .robot :global(.rb-beacon) { transition: fill .3s; }
+
+.robot[data-power="0"] :global(.rb-led),
+.robot[data-power="1"] :global(.rb-led:nth-of-type(n + 2)),
+.robot[data-power="2"] :global(.rb-led:nth-of-type(n + 3)) { fill: #2a3a47; }
+
+.robot[data-mood="off"] :global(.rb-eyes) { animation: none; transform: scaleY(0.08); opacity: .3; }
+.robot[data-mood="off"] :global(.rb-mouth) { opacity: .2; }
+.robot[data-mood="off"] :global(.rb-beacon) { fill: #5b7180; }
+.robot[data-mood="scan"] :global(.rb-gaze) { animation: scan 1.4s ease-in-out infinite; }
+.robot[data-mood="scan"] :global(.rb-beacon) { fill: var(--blue); animation: pulse .7s ease-in-out infinite alternate; }
+.robot[data-mood="happy"] :global(.rb-eyes) { animation: none; opacity: 0; }
+.robot[data-mood="happy"] :global(.rb-happy) { opacity: 1; }
+
+@keyframes bob { 50% { transform: translateY(-3px); } }
+@keyframes look { 0%, 55%, 100% { transform: rotate(0); } 62%, 72% { transform: rotate(-5deg); } 82%, 90% { transform: rotate(3deg); } }
+@keyframes blink { 0%, 93%, 100% { transform: scaleY(1); } 96% { transform: scaleY(0.08); } }
+@keyframes scan { 0%, 100% { transform: translateX(-5px); } 50% { transform: translateX(5px); } }
+@keyframes pulse { from { opacity: .35; } to { opacity: 1; } }
+
+.robot[data-greet] :global(.rb-upper) {
+  animation:
+    bob 5s ease-in-out infinite,
+    jump var(--greet-duration, 6s) var(--greet-delay, 0s) var(--greet-count, infinite);
+}
+.robot[data-greet] :global(.rb-legs) { animation: jump var(--greet-duration, 6s) var(--greet-delay, 0s) var(--greet-count, infinite); }
+.robot[data-greet] :global(.rb-shadow) { transform-origin: 80px 192px; animation: land var(--greet-duration, 6s) var(--greet-delay, 0s) var(--greet-count, infinite); }
+.robot[data-greet] :global(.rb-arm-r) { transform-origin: 112px 118px; animation: wave var(--greet-duration, 6s) var(--greet-delay, 0s) var(--greet-count, infinite); }
+
+@keyframes jump {
+  0%, 32%, 100% { translate: 0 0; }
+  4% { translate: 0 3px; }
+  11% { translate: 0 calc(var(--jump, 12px) * -1); }
+  18% { translate: 0 2px; }
+  22% { translate: 0 0; }
+}
+@keyframes land { 0%, 22%, 100% { scale: 1; opacity: .35; } 11% { scale: .7; opacity: .18; } }
+@keyframes wave {
+  0%, 32%, 100% { rotate: 0deg; }
+  7%, 19% { rotate: -100deg; }
+  13%, 25% { rotate: -65deg; }
+}
+
+ @keyframes bob { 50% { transform: translateY(-3px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .robot :global(*) { animation: none !important; }
+}

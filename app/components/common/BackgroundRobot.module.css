@@ -1,0 +1,18 @@
+.track { position: fixed; left: 0; bottom: 6px; z-index: -1; width: 76px; visibility: hidden; pointer-events: none; transition: opacity .3s; }
+.track[data-muted] { opacity: 0; }
+.body { transform-origin: 50% 100%; opacity: .5; --greet-duration: 4.5s; --greet-delay: 3.78s; --greet-count: 1; --jump: 18px; }
+
+.bubble {
+  position: absolute; bottom: calc(100% + 8px); left: 50%; translate: -50% 0;
+  white-space: nowrap; padding: 5px 11px;
+  font-family: var(--font-mono); font-size: 0.75rem; color: var(--sage);
+  background: var(--surface); border: 1px solid var(--line-strong); border-radius: 10px;
+  opacity: 0; animation: say 9s forwards;
+}
+.bubble::after {
+  content: ""; position: absolute; left: 50%; bottom: -5px; width: 8px; height: 8px; translate: -50% 0; rotate: 45deg;
+  background: var(--surface); border-right: 1px solid var(--line-strong); border-bottom: 1px solid var(--line-strong);
+}
+@keyframes say { 0%, 24%, 84%, 100% { opacity: 0; transform: translateY(5px); } 30%, 78% { opacity: .92; transform: none; } }
+@media (max-width: 600px) { .track { width: 52px; opacity: .4; } .track[data-muted] { opacity: 0; } .body { opacity: .4; --jump: 14px; } .bubble { font-size: 0.6875rem; } }
+@media (prefers-reduced-motion: reduce), print { .track { display: none; } }

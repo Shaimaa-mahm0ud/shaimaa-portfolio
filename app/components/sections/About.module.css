@@ -1,0 +1,26 @@
+.grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 80px); align-items: stretch; }
+.text { display: grid; gap: 20px; align-content: start; }
+.text p { color: var(--muted); max-width: 58ch; }
+.text strong { color: #fff; font-weight: 500; font-size: 1.08em; }
+.text .lead { color: var(--text); font-family: var(--font-head); font-size: clamp(1.15rem, 2vw, 1.35rem); line-height: 1.45; margin-top: 8px; }
+
+.side { display: flex; }
+.card {
+  position: relative; width: 100%; min-height: 520px;
+  display: flex; flex-direction: column;
+  padding: 10px clamp(18px, 3vw, 32px);
+  border: 1px solid rgba(127, 227, 194, .34); border-radius: 18px;
+  background: linear-gradient(165deg, rgba(127, 227, 194, .1), rgba(127, 227, 194, .015) 55%), var(--surface);
+  box-shadow: 0 0 44px rgba(127, 227, 194, .13), inset 0 1px 0 rgba(127, 227, 194, .18);
+}
+.card::before { content: ""; position: absolute; top: -1px; left: 32px; width: 72px; height: 2px; background: var(--sage); box-shadow: 0 0 12px var(--sage); }
+.card div { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 2px; padding-block: 14px; transition: padding-left .25s var(--ease); }
+.card div:hover { padding-left: 8px; }
+.card div + div { border-top: 1px solid rgba(127, 227, 194, .14); }
+.card dt { font-size: 0.8125rem; color: var(--sage); }
+.card dd { font-family: var(--font-head); font-size: 1.125rem; font-weight: 500; line-height: 1.4; }
+
+@media (max-width: 800px) {
+  .grid { grid-template-columns: minmax(0, 1fr); }
+  .card { min-height: 0; }
+}
